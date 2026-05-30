@@ -1,0 +1,204 @@
+:root {
+    --prs: #ffcdd2;  /* 프레지던셜 스위트 */
+    --es: #b3e5fc;   /* 이그제큐티브 스위트 */
+    --ks: #c5cae9;   /* 코리안 스위트 */
+    --od: #c5dae2;   /* 온돌 */
+    --ged: #c8e6c9;  /* 그랜드 더블 */
+    --get: #d1c4e9;  /* 이그제큐티브 트윈 */
+    --ght: #e1bee7;  /* 헐리우드 트윈 */
+    --ddb: #dcedc8;  /* 디럭스 더블 */
+    --dtw: #fff9c4;  /* 디럭스 트윈 */
+    --ftw: #ffe0b2;  /* 패밀리 트윈 */
+    --corridor: #f5f5f5;
+    --border: #b0bec5;
+    --primary: #2c3e50;
+    --accent: #3498db;
+}
+
+body {
+    font-family: 'Malgun Gothic', sans-serif;
+    background-color: #eceff1;
+    margin: 0;
+    padding: 20px;
+    color: #37474f;
+}
+
+/* ✂️ 수정: 헤더 영역의 네모 박스 디자인 제거 */
+.header {
+    text-align: center;
+    margin-bottom: 15px;
+    background: transparent !important; /* 배경 투명 */
+    padding: 10px;
+    border-radius: 0;
+    box-shadow: none !important; /* 그림자 제거 */
+}
+
+/* 네비게이션 바 */
+.navbar {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.nav-btn {
+    padding: 12px 28px;
+    font-size: 16px;
+    font-weight: bold;
+    border: 2px solid var(--primary);
+    background-color: white;
+    color: var(--primary);
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+}
+
+.nav-btn:hover {
+    background-color: var(--primary);
+    color: white;
+}
+
+.nav-btn.active {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: white;
+}
+
+/* 범례 */
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.badge {
+    padding: 6px 14px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: bold;
+    border: 1px solid rgba(0,0,0,0.1);
+}
+
+.badge.prs { background-color: var(--prs); }
+.badge.es { background-color: var(--es); }
+.badge.ks { background-color: var(--ks); }
+.badge.od { background-color: var(--od); }
+.badge.ged { background-color: var(--ged); }
+.badge.get { background-color: var(--get); }
+.badge.ght { background-color: var(--ght); }
+.badge.ddb { background-color: var(--ddb); }
+.badge.dtw { background-color: var(--dtw); }
+.badge.ftw { background-color: var(--ftw); }
+
+/* 도면 컨텐츠 제어 */
+.floor-section {
+    display: none;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.floor-section.active {
+    display: block;
+}
+
+.floor-title {
+    font-size: 28px;
+    font-weight: 800;
+    border-left: 6px solid var(--primary);
+    padding-left: 15px;
+    margin-bottom: 25px;
+    color: var(--primary);
+}
+
+/* 11열 고정 구조의 건축 도면 매트릭스 */
+.architect-grid {
+    display: grid;
+    grid-template-columns: repeat(11, 1fr);
+    gap: 4px;
+    background-color: #cfd8dc;
+    padding: 6px;
+    border-radius: 8px;
+}
+
+/* 요소 기본 공통 디자인 */
+.cell {
+    background-color: #fff;
+    border: 1px solid var(--border);
+    padding: 12px 4px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 55px;
+    font-size: 12px;
+    box-sizing: border-box;
+}
+
+/* 객실 스타일 */
+.room {
+    font-weight: bold;
+}
+.room .r-num {
+    font-size: 15px;
+    font-weight: 900;
+    margin-bottom: 2px;
+}
+.room .r-type {
+    font-size: 10px;
+    color: #455a64;
+}
+
+/* 타입별 색상 적용 */
+.room.prs { background-color: var(--prs); }
+.room.es { background-color: var(--es); }
+.room.ks { background-color: var(--ks); }
+.room.od { background-color: var(--od); }
+.room.ged, .room.gdb { background-color: var(--ged); }
+.room.get { background-color: var(--get); }
+.room.ght { background-color: var(--ght); }
+.room.ddb { background-color: var(--ddb); }
+.room.dtw { background-color: var(--dtw); }
+.room.ftw { background-color: var(--ftw); }
+
+/* 복도 및 시설구역 스타일 */
+.facility {
+    background-color: var(--corridor);
+    color: #546e7a;
+    font-weight: bold;
+    font-size: 11px;
+    border: 1px dashed var(--border);
+}
+
+/* 배경이 비어있어야 하는 그리드 구역 */
+.void {
+    background: transparent;
+    border: none;
+}
+
+@media (max-width: 480px) {
+    .nav-btn {
+        padding: 6px 12px;
+        font-size: 13px;
+    }
+    .navbar {
+        gap: 4px;
+        margin: 10px 0;
+    }
+}
+
+/* 선택된 객실 강조 효과 */
+.cell.room.selected {
+    border: 3px solid var(--accent) !important; /* 두꺼운 테두리 */
+    transform: scale(1.05); /* 약간 크게 확대 */
+    z-index: 10;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    font-weight: 900 !important; /* 글자 더 굵게 */
+}
